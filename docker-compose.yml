@@ -1,0 +1,21 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gp-smart-workflow
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3003}:3003"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: production
+      PORT: 3003
+      ADMIN_PIN: ${ADMIN_PIN:-}
+    volumes:
+      - workflow_data:/app/data
+
+volumes:
+  workflow_data:

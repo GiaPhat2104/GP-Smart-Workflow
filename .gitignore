@@ -1,0 +1,22 @@
+# Dependencies & build
+node_modules
+dist
+.vercel
+tsconfig.tsbuildinfo
+
+# Runtime persisted data
+data/*.json
+
+# Python cache
+__pycache__
+*.py[cod]
+
+# Environment secrets (NEVER commit)
+.env
+.env.local
+.env.*.local
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
